@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Reports | PT. Pandu Cipta Solusi (PCS)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        .bg-pcs-gradient { background: linear-gradient(135deg, #003366 0%, #0055aa 100%); }
+        .hero-overlay { background: rgba(0, 51, 102, 0.75); }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 leading-relaxed">
+
+    <nav class="fixed w-full z-50 glass border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="https://www.panducipta.com/wp-content/uploads/2021/04/panducipta-3.jpg" alt="PCS Logo" class="h-10 w-auto shadow-lg rounded-lg">
+                <div class="leading-tight">
+                    <span class="block font-bold text-blue-900 text-lg">PCS</span>
+                    <span class="text-xs text-slate-500 uppercase tracking-widest font-semibold italic">Intern Portal</span>
+                </div>
+            </div>
+            <div class="hidden lg:flex space-x-8 font-medium text-slate-600">
+                <a href="#profil-intern" class="hover:text-blue-600 transition border-b-2 border-transparent hover:border-blue-600">Profil Intern</a>
+                <a href="#internship-report" class="hover:text-blue-600 transition border-b-2 border-transparent hover:border-blue-600">Internship Report</a>
+                <a href="#kontak" class="hover:text-blue-600 transition border-b-2 border-transparent hover:border-blue-600">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1600" class="absolute w-full h-full object-cover" alt="PCS Office">
+        <div class="absolute inset-0 hero-overlay"></div>
+        
+        <div class="relative z-10 text-center px-6 animate__animated animate__fadeIn">
+            <div class="mb-6 flex justify-center">
+                <img src="https://www.panducipta.com/wp-content/uploads/2021/04/panducipta-3.jpg" alt="PCS Logo" class="h-20 w-auto mb-6 drop-shadow-2xl">
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6">Bridging success your business</h1>
+            <p class="text-xl text-blue-100 mb-10 max-w-2xl mx-auto italic font-light">Mendokumentasikan setiap langkah inovasi dan kontribusi nyata mahasiswa magang di PT. Pandu Cipta Solusi.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#internship-report" class="bg-blue-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-400 transition shadow-xl">Input Report</a>
+                <a href="#profil-intern" class="border-2 border-white/50 text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-blue-900 transition backdrop-blur-sm">Profil Intern</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="profil-intern" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <div class="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 rounded-full text-xs font-bold uppercase tracking-widest">Profil Mahasiswa</div>
+                <h2 class="text-4xl font-bold text-blue-900">Mokhamad Fadlika Maulana</h2>
+                <p class="text-slate-600 leading-relaxed">Mahasiswa bersemangat dengan passion tinggi dalam pengembangan aplikasi web dan sistem basis data. Saya percaya pada pembelajaran berkelanjutan dan mengaplikasikan pengetahuan teori ke dalam solusi praktis yang memberikan dampak nyata. Saat ini sedang menjalani internship di PT. Pandu Cipta Solusi untuk mengasah kemampuan teknis dan soft skills di lingkungan profesional.</p>
+                
+                <div class="space-y-4">
+                    <h3 class="font-bold text-blue-900 text-lg">Kontak & Informasi</h3>
+                    <div class="space-y-2 text-sm text-slate-600">
+                        <p class="flex items-center gap-2">📧 <a href="mailto:mfadlika@rocketmail.com" class="hover:text-blue-600">mfadlika@rocketmail.com</a></p>
+                        <p class="flex items-center gap-2">📧 <a href="mailto:mfadlika@esaunggul.student.ac.id" class="hover:text-blue-600">mfadlika@esaunggul.student.ac.id</a></p>
+                        <p class="flex items-center gap-2">📧 <a href="mailto:fudhailmokh@gmail.com" class="hover:text-blue-600">fudhailmokh@gmail.com</a></p>
+                        <p class="flex items-center gap-2">📱 <a href="tel:082115599808" class="hover:text-blue-600">+62 821 1559 9808</a></p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-bold text-blue-900 text-lg">Skill Teknis</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">Laravel</span>
+                        <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">VSCode</span>
+                        <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">Linux</span>
+                        <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">Python</span>
+                        <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">SQL</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="gambar profile.jpeg" class="rounded-3xl shadow-2xl relative z-10 w-full object-cover" alt="Mokhamad Fadlika Maulana">
+                <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-blue-500 rounded-2xl -z-0"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="internship-report" class="py-24 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-6 text-center mb-16">
+            <h2 class="text-4xl font-bold text-blue-900 mb-4">Internship Report Portal</h2>
+            <p class="text-slate-500">Pilih kategori laporan Anda untuk didokumentasikan ke dalam sistem manajemen PCS.</p>
+            <div class="w-24 h-1 bg-blue-600 mx-auto mt-6 rounded-full"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 mb-16">
+            <div class="group bg-white p-10 rounded-[2.5rem] shadow-sm hover:shadow-2xl transition duration-500 border border-slate-200">
+                <div class="w-16 h-16 bg-blue-900 rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-blue-200 group-hover:rotate-12 transition">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold text-blue-900 mb-4">Input Task Report</h3>
+                <p class="text-slate-500 mb-8 leading-relaxed">Dokumentasikan tugas harian Anda, pencapaian, dan kendala yang dihadapi selama internship.</p>
+                <button onclick="openTaskForm()" class="bg-slate-900 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-900 transition w-full">+ Tambah Task</button>
+            </div>
+        </div>
+
+        <!-- Task List Section -->
+        <div class="max-w-7xl mx-auto px-6">
+            <h3 class="text-2xl font-bold text-blue-900 mb-8">📋 Daftar Task Anda</h3>
+            <div id="tasksByDate" class="space-y-4">
+                <p class="text-slate-500 text-center py-8">Belum ada task. Mulai dengan klik tombol di atas! 👆</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontak" class="bg-blue-900 text-white pt-24 pb-12 mt-10">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-3 gap-16 mb-16">
+            <div>
+                <img src="logo_pcs-removebg-preview.png" alt="PCS Logo" class="h-16 w-auto mb-6">
+                <div class="space-y-4 text-blue-200 text-sm">
+                    <p class="flex items-start gap-3"><span>📍</span> Jl. Masjid Darul Ulum Rt. 03/ 02 No. 39, Kadu, Curug, Tangerang Regency, Banten 15810</p>
+                    <p><span>📞</span> 021-5982626</p>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-6">Peta Lokasi</h4>
+                <a href="https://maps.app.goo.gl/pWTtZDmJPZkdmLKM8" target="_blank" class="block">
+                    <div class="bg-blue-800 rounded-2xl h-44 flex items-center justify-center border border-white/10 hover:border-blue-400 hover:bg-blue-700 transition cursor-pointer">
+                        <span class="text-sm text-blue-300">📍 Lihat Lokasi di Google Maps</span>
+                    </div>
+                </a>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-6">Ikuti Kami</h4>
+                <div class="flex gap-6">
+                    <a href="https://www.instagram.com/panduciptasolusi" target="_blank" class="text-white hover:text-blue-400 transition">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.645.069-4.849.069-3.204 0-3.584-.012-4.849-.069-3.259-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm5.838 12.065c0-1.611-1.317-2.925-2.928-2.925s-2.927 1.314-2.927 2.925c0 1.611 1.316 2.926 2.927 2.926s2.928-1.315 2.928-2.926zm-7.782-1.438c-.046-.324-.141-.646-.283-.948-.338-.692-1.142-1.576-2.437-1.576-1.294 0-2.099.884-2.437 1.576-.142.302-.237.624-.283.948-.047.329-.06.659-.06 1.016 0 .368.013.691.06 1.019.046.334.141.664.283.975.338.691 1.143 1.574 2.437 1.574 1.294 0 2.099-.883 2.437-1.574.142-.311.237-.641.283-.975.047-.328.06-.647.06-1.019 0-.357-.013-.687-.06-1.016z"/></svg>
+                    </a>
+                    <a href="https://www.panducipta.com" target="_blank" class="text-white hover:text-blue-400 transition">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.658 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center border-t border-white/10 pt-8 text-blue-400 text-xs tracking-widest">
+            &copy; 2026 PT. PANDU CIPTA SOLUSI - INTERNSHIP MANAGEMENT SYSTEM
+        </div>
+    </footer>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-blue-900 text-white p-6 flex justify-between items-center">
+                <h2 class="text-2xl font-bold">Input Task Report</h2>
+                <button onclick="closeTaskForm()" class="text-2xl leading-none">&times;</button>
+            </div>
+            
+            <form id="taskForm" class="p-8 space-y-6">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Judul Task *</label>
+                    <input type="text" id="taskTitle" placeholder="Masukkan judul task Anda" class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Deskripsi Task *</label>
+                    <textarea id="taskDesc" placeholder="Jelaskan detail tugas yang dilakukan..." rows="6" class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none" required></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Tanggal *</label>
+                        <input type="date" id="taskDate" class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Waktu *</label>
+                        <input type="time" id="taskTime" class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none" required>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 pt-6">
+                    <button type="button" onclick="submitTask()" class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition">
+                        💾 Simpan Task
+                    </button>
+                    <button type="button" onclick="closeTaskForm()" class="flex-1 bg-slate-400 text-white py-3 rounded-lg font-bold hover:bg-slate-500 transition">
+                        ✕ Tutup
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openTaskForm() {
+            document.getElementById('taskModal').classList.remove('hidden');
+        }
+        
+        function closeTaskForm() {
+            document.getElementById('taskModal').classList.add('hidden');
+        }
+        
+        function submitTask() {
+            const title = document.getElementById('taskTitle').value;
+            const desc = document.getElementById('taskDesc').value;
+            const date = document.getElementById('taskDate').value;
+            const time = document.getElementById('taskTime').value;
+            
+            if (title && desc && date && time) {
+                let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+                tasks.push({ id: Date.now(), title, desc, date, time });
+                localStorage.setItem('tasks', JSON.stringify(tasks));
+                
+                alert('✅ Task berhasil disimpan!');
+                document.getElementById('taskForm').reset();
+                displayTasks();
+                closeTaskForm();
+            } else {
+                alert('⚠️ Semua field harus diisi!');
+            }
+        }
+        
+        function displayTasks() {
+            let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+            const container = document.getElementById('tasksByDate');
+            
+            if (tasks.length === 0) {
+                container.innerHTML = '<p class="text-slate-500 text-center py-8">Belum ada task. Mulai dengan klik tombol di atas! 👆</p>';
+                return;
+            }
+            
+            // Set internship start date (2 Maret 2026) - using UTC to avoid DST issues
+            const internshipStartDate = new Date('2026-03-02T00:00:00Z');
+            
+            // Function to get week number relative to internship start
+            function getWeekNumber(dateStr) {
+                const taskDate = new Date(dateStr + 'T00:00:00Z');
+                const daysDiff = Math.floor((taskDate - internshipStartDate) / (1000 * 60 * 60 * 24));
+                const weekNum = Math.floor(daysDiff / 7) + 1;
+                return Math.max(1, weekNum); // Minimal minggu ke-1
+            }
+            
+            // Function to get week date range
+            function getWeekRange(weekNumber) {
+                const start = new Date(internshipStartDate);
+                start.setDate(start.getDate() + (weekNumber - 1) * 7);
+                
+                const end = new Date(start);
+                end.setDate(end.getDate() + 6);
+                
+                const startStr = start.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+                const endStr = end.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                
+                return `${startStr} - ${endStr}`;
+            }
+            
+            // Group tasks by week
+            const groupedByWeek = {};
+            tasks.forEach(task => {
+                const weekNum = getWeekNumber(task.date);
+                const weekKey = `week-${weekNum}`;
+                
+                if (!groupedByWeek[weekKey]) {
+                    groupedByWeek[weekKey] = { weekNum, tasks: [] };
+                }
+                groupedByWeek[weekKey].tasks.push(task);
+            });
+            
+            // Sort weeks ascending (minggu 1, 2, 3, dst)
+            const sortedWeeks = Object.keys(groupedByWeek).sort((a, b) => {
+                const weekA = parseInt(a.split('-')[1]);
+                const weekB = parseInt(b.split('-')[1]);
+                return weekB - weekA; // Descending untuk minggu terbaru di atas
+            });
+            
+            let html = '';
+            sortedWeeks.forEach((weekKey, index) => {
+                const weekData = groupedByWeek[weekKey];
+                const weekTasks = weekData.tasks;
+                const weekRange = getWeekRange(weekData.weekNum);
+                
+                html += `
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-4">
+                        <button onclick="toggleWeek('week-${index}')" class="w-full px-6 py-4 flex justify-between items-center hover:bg-blue-50 transition">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xl">📆</span>
+                                <div class="text-left">
+                                    <div class="font-bold text-blue-900">Minggu ke-${weekData.weekNum} (${weekRange})</div>
+                                    <div class="text-sm text-slate-500">${weekTasks.length} task</div>
+                                </div>
+                            </div>
+                            <span class="text-2xl transition" id="arrow-week-${index}">▼</span>
+                        </button>
+                        
+                        <div id="week-${index}" class="border-t border-slate-200 divide-y divide-slate-200">`;
+                
+                // Group tasks within week by date
+                const tasksByDate = {};
+                weekTasks.forEach(task => {
+                    if (!tasksByDate[task.date]) {
+                        tasksByDate[task.date] = [];
+                    }
+                    tasksByDate[task.date].push(task);
+                });
+                
+                // Sort dates within week
+                const sortedDates = Object.keys(tasksByDate).sort();
+                
+                sortedDates.forEach(date => {
+                    const dayTasks = tasksByDate[date];
+                    const dateObj = new Date(date + 'T00:00:00');
+                    const dayName = dateObj.toLocaleDateString('id-ID', { weekday: 'short' });
+                    const formattedDate = dateObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                    
+                    html += `<div class="p-4 bg-slate-50">
+                        <div class="font-semibold text-slate-700 text-sm mb-3">${dayName}, ${formattedDate}</div>`;
+                    
+                    dayTasks.forEach(task => {
+                        html += `
+                            <div class="p-4 bg-white rounded-lg mb-3 last:mb-0 border border-slate-200 hover:border-blue-300 transition">
+                                <div class="flex justify-between items-start gap-4">
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-slate-900 text-base mb-1">${task.title}</h4>
+                                        <p class="text-slate-600 text-sm mb-2">${task.desc}</p>
+                                        <div class="text-xs text-slate-500">⏰ ${task.time}</div>
+                                    </div>
+                                    <button onclick="deleteTask(${task.id})" class="px-2 py-1 bg-red-100 text-red-600 rounded hover:bg-red-200 transition font-semibold text-xs whitespace-nowrap">Hapus</button>
+                                </div>
+                            </div>`;
+                    });
+                    
+                    html += `</div>`;
+                });
+                
+                html += `
+                        </div>
+                    </div>`;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function toggleWeek(weekId) {
+            const element = document.getElementById(weekId);
+            const arrow = document.getElementById('arrow-' + weekId);
+            
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+                arrow.textContent = '▼';
+            } else {
+                element.classList.add('hidden');
+                arrow.textContent = '▶';
+            }
+        }
+        
+        function deleteTask(id) {
+            if (confirm('🗑️ Yakin ingin menghapus task ini?')) {
+                let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+                tasks = tasks.filter(t => t.id !== id);
+                localStorage.setItem('tasks', JSON.stringify(tasks));
+                displayTasks();
+            }
+        }
+        
+        // Set current date and display tasks on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('taskDate').value = today;
+            
+            // Set minimum date ke tanggal awal internship (2 Maret 2026)
+            document.getElementById('taskDate').min = '2026-03-02';
+            
+            displayTasks();
+        });
+
+        // Close modal ketika click di luar
+        document.getElementById('taskModal')?.addEventListener('click', function(e) {
+            if (e.target === this) closeTaskForm();
+        });
+    </script>
+
+</body>
+</html>
