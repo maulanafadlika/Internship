@@ -11,6 +11,93 @@
         .bg-pcs-gradient { background: linear-gradient(135deg, #003366 0%, #0055aa 100%); }
         .hero-overlay { background: rgba(0, 51, 102, 0.75); }
         .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+
+        /* Toast Notification Styles */
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            max-width: 500px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            pointer-events: auto;
+            animation: slideInRight 0.3s ease-out, slideOutRight 0.3s ease-in forwards;
+            animation-delay: 0s, 2.7s;
+        }
+
+        .toast.success {
+            border-left: 4px solid #10b981;
+        }
+
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .toast.warning {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .toast.info {
+            border-left: 4px solid #3b82f6;
+        }
+
+        .toast-message {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1f2937;
+            flex: 1;
+        }
+
+        .toast.success .toast-message { color: #065f46; }
+        .toast.error .toast-message { color: #7f1d1d; }
+        .toast.warning .toast-message { color: #78350f; }
+        .toast.info .toast-message { color: #1e3a8a; }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .toast-container {
+                left: 12px;
+                right: 12px;
+            }
+
+            .toast {
+                min-width: auto;
+                max-width: none;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 font-sans text-slate-900 leading-relaxed">
@@ -146,6 +233,9 @@
         </div>
     </footer>
 
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
     <!-- Task Modal -->
     <div id="taskModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
@@ -176,6 +266,13 @@
                     </div>
                 </div>
 
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Upload File (Opsional)</label>
+                    <input type="file" id="taskFile" class="w-full px-4 py-3 border-2 border-slate-200 rounded-lg focus:border-blue-500 focus:outline-none" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt,.zip">
+                    <p class="text-xs text-slate-500 mt-2">Format yang didukung: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, TXT, ZIP (Maks. 10MB)</p>
+                    <div id="filePreview" class="mt-3 text-sm"></div>
+                </div>
+
                 <div class="flex gap-4 pt-6">
                     <button type="button" onclick="submitTask()" class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition">
                         💾 Simpan Task
@@ -189,32 +286,129 @@
     </div>
 
     <script>
+        // Toast Notification System
+        function showNotification(message, type = 'info', duration = 3000) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: '✅',
+                error: '❌',
+                warning: '⚠️',
+                info: 'ℹ️'
+            };
+            
+            toast.innerHTML = `<span style="font-size: 20px;">${icons[type]}</span><span class="toast-message">${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            // Remove toast after duration
+            setTimeout(() => {
+                toast.remove();
+            }, duration);
+        }
+
         function openTaskForm() {
             document.getElementById('taskModal').classList.remove('hidden');
         }
         
         function closeTaskForm() {
             document.getElementById('taskModal').classList.add('hidden');
+            document.getElementById('taskFile').value = '';
+            document.getElementById('filePreview').innerHTML = '';
         }
+
+        // Preview file sebelum upload
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('taskFile');
+            if (fileInput) {
+                fileInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    const preview = document.getElementById('filePreview');
+                    
+                    if (file) {
+                        if (file.size > 10 * 1024 * 1024) {
+                            preview.innerHTML = '<span class="text-red-600">❌ File terlalu besar (maks. 10MB)</span>';
+                            fileInput.value = '';
+                            return;
+                        }
+                        preview.innerHTML = `<span class="text-green-600">✅ File dipilih: ${file.name} (${(file.size / 1024).toFixed(2)} KB)</span>`;
+                    } else {
+                        preview.innerHTML = '';
+                    }
+                });
+            }
+        });
         
         function submitTask() {
             const title = document.getElementById('taskTitle').value;
             const desc = document.getElementById('taskDesc').value;
             const date = document.getElementById('taskDate').value;
             const time = document.getElementById('taskTime').value;
+            const fileInput = document.getElementById('taskFile');
             
             if (title && desc && date && time) {
-                let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
-                tasks.push({ id: Date.now(), title, desc, date, time });
-                localStorage.setItem('tasks', JSON.stringify(tasks));
+                const file = fileInput.files[0];
                 
-                alert('✅ Task berhasil disimpan!');
-                document.getElementById('taskForm').reset();
-                displayTasks();
-                closeTaskForm();
+                if (file) {
+                    if (file.size > 10 * 1024 * 1024) {
+                        showNotification('File terlalu besar! Maksimal 10MB', 'error');
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        saveTask(title, desc, date, time, {
+                            name: file.name,
+                            type: file.type,
+                            size: file.size,
+                            data: e.target.result
+                        });
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    saveTask(title, desc, date, time, null);
+                }
             } else {
-                alert('⚠️ Semua field harus diisi!');
+                showNotification('Semua field harus diisi!', 'warning');
             }
+        }
+
+        function saveTask(title, desc, date, time, file) {
+            let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+            tasks.push({ 
+                id: Date.now(), 
+                title, 
+                desc, 
+                date, 
+                time,
+                file: file
+            });
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            
+            showNotification('Task berhasil disimpan!', 'success');
+            document.getElementById('taskForm').reset();
+            document.getElementById('filePreview').innerHTML = '';
+            displayTasks();
+            closeTaskForm();
+        }
+
+        function downloadFile(fileData) {
+            const link = document.createElement('a');
+            link.href = fileData.data;
+            link.download = fileData.name;
+            link.click();
+        }
+
+        function getFileIcon(fileType) {
+            if (fileType.includes('pdf')) return '📄';
+            if (fileType.includes('word') || fileType.includes('document')) return '📝';
+            if (fileType.includes('sheet') || fileType.includes('excel')) return '📊';
+            if (fileType.includes('image')) return '🖼️';
+            if (fileType.includes('text')) return '📋';
+            if (fileType.includes('zip') || fileType.includes('compress')) return '📦';
+            return '📎';
         }
         
         function displayTasks() {
@@ -313,13 +507,32 @@
                         <div class="font-semibold text-slate-700 text-sm mb-3">${dayName}, ${formattedDate}</div>`;
                     
                     dayTasks.forEach(task => {
+                        let fileHtml = '';
+                        if (task.file) {
+                            const fileIcon = getFileIcon(task.file.type);
+                            const fileSize = (task.file.size / 1024).toFixed(2);
+                            fileHtml = `<div class="mt-3 p-2 bg-blue-50 rounded border border-blue-200">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-2 text-sm">
+                                        <span>${fileIcon}</span>
+                                        <div>
+                                            <div class="font-semibold text-slate-800">${task.file.name}</div>
+                                            <div class="text-xs text-slate-500">${fileSize} KB</div>
+                                        </div>
+                                    </div>
+                                    <button onclick="downloadFile(${JSON.stringify(task.file).replace(/"/g, '&quot;')})" class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition font-semibold text-xs">⬇️ Download</button>
+                                </div>
+                            </div>`;
+                        }
+
                         html += `
                             <div class="p-4 bg-white rounded-lg mb-3 last:mb-0 border border-slate-200 hover:border-blue-300 transition">
                                 <div class="flex justify-between items-start gap-4">
                                     <div class="flex-1">
                                         <h4 class="font-bold text-slate-900 text-base mb-1">${task.title}</h4>
                                         <p class="text-slate-600 text-sm mb-2">${task.desc}</p>
-                                        <div class="text-xs text-slate-500">⏰ ${task.time}</div>
+                                        ${fileHtml}
+                                        <div class="text-xs text-slate-500 mt-2">⏰ ${task.time}</div>
                                     </div>
                                     <button onclick="deleteTask(${task.id})" class="px-2 py-1 bg-red-100 text-red-600 rounded hover:bg-red-200 transition font-semibold text-xs whitespace-nowrap">Hapus</button>
                                 </div>
@@ -372,7 +585,9 @@
 
         // Close modal ketika click di luar
         document.getElementById('taskModal')?.addEventListener('click', function(e) {
-            if (e.target === this) closeTaskForm();
+            if (e.target === this) {
+                closeTaskForm();
+            }
         });
     </script>
 
